@@ -1,0 +1,364 @@
+.lib-progress-bar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  font-family: inherit;
+  user-select: none;
+}
+
+.lib-progress-bar.block {
+  width: 100%;
+}
+
+.lib-progress-bar.horizontal {
+  flex-direction: column;
+}
+
+.lib-progress-bar.vertical {
+  flex-direction: row;
+  align-items: center;
+  height: 200px;
+}
+
+.lib-progress-bar.vertical .progress-track {
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+}
+
+.lib-progress-bar.vertical .progress-fill {
+  width: 100%;
+  height: var(--progress-value);
+  transform-origin: bottom;
+}
+
+.lib-progress-bar.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Size variations */
+.lib-progress-bar.xs {
+  font-size: 0.75rem;
+}
+
+.lib-progress-bar.xs .progress-track {
+  height: 4px;
+}
+
+.lib-progress-bar.sm {
+  font-size: 0.875rem;
+}
+
+.lib-progress-bar.sm .progress-track {
+  height: 6px;
+}
+
+.lib-progress-bar.md {
+  font-size: 1rem;
+}
+
+.lib-progress-bar.md .progress-track {
+  height: 8px;
+}
+
+.lib-progress-bar.lg {
+  font-size: 1.125rem;
+}
+
+.lib-progress-bar.lg .progress-track {
+  height: 12px;
+}
+
+.lib-progress-bar.xl {
+  font-size: 1.25rem;
+}
+
+.lib-progress-bar.xl .progress-track {
+  height: 16px;
+}
+
+.lib-progress-bar.thin .progress-track {
+  height: 2px;
+}
+
+.lib-progress-bar.thick .progress-track {
+  height: 20px;
+}
+
+/* Shape variations */
+.lib-progress-bar.rounded .progress-track {
+  border-radius: 4px;
+}
+
+.lib-progress-bar.pill .progress-track {
+  border-radius: 50px;
+}
+
+.lib-progress-bar.square .progress-track {
+  border-radius: 0;
+}
+
+/* Color variants */
+.lib-progress-bar.primary .progress-fill {
+  background: #1976d2;
+}
+
+.lib-progress-bar.secondary .progress-fill {
+  background: #455a64;
+}
+
+.lib-progress-bar.success .progress-fill {
+  background: #43a047;
+}
+
+.lib-progress-bar.danger .progress-fill {
+  background: #e53935;
+}
+
+.lib-progress-bar.warning .progress-fill {
+  background: #fbc02d;
+}
+
+.lib-progress-bar.info .progress-fill {
+  background: #0288d1;
+}
+
+.lib-progress-bar.neutral .progress-fill {
+  background: #bdbdbd;
+}
+
+.lib-progress-bar.gradient .progress-fill {
+  background: linear-gradient(90deg, #6e8efb 0%, #a777e3 100%);
+}
+
+/* Effects */
+.lib-progress-bar.shadow .progress-track {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.lib-progress-bar.glow .progress-fill {
+  box-shadow: 0 0 10px currentColor;
+}
+
+.lib-progress-bar.striped .progress-fill {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255,255,255,0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255,255,255,0.15) 50%,
+    rgba(255,255,255,0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+}
+
+.lib-progress-bar.animated .progress-fill {
+  animation: progress-stripes 1s linear infinite;
+}
+
+/* Animations */
+.lib-progress-bar.anim-bounce .progress-fill {
+  animation: progress-bounce 0.8s;
+}
+
+.lib-progress-bar.anim-pulse .progress-fill {
+  animation: progress-pulse 1.2s infinite;
+}
+
+.lib-progress-bar.anim-slide .progress-fill {
+  animation: progress-slide 0.9s;
+}
+
+/* Progress Label */
+.progress-label {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.progress-label.top {
+  margin-bottom: 0.5rem;
+  order: 1;
+}
+
+.progress-label.bottom {
+  margin-top: 0.5rem;
+  order: 3;
+}
+
+.progress-label.left {
+  margin-right: 0.5rem;
+}
+
+.progress-label.right {
+  margin-left: 0.5rem;
+}
+
+/* Progress Track */
+.progress-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  order: 2;
+}
+
+/* Progress Fill */
+.progress-fill {
+  height: 100%;
+  background: #1976d2;
+  border-radius: inherit;
+  transition: width 0.3s ease, background 0.2s;
+  position: relative;
+  width: var(--progress-value);
+}
+
+.progress-fill.indeterminate {
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    currentColor,
+    transparent
+  );
+  animation: progress-indeterminate 1.5s infinite;
+}
+
+/* Progress Text */
+.progress-text {
+  position: absolute;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: inherit;
+}
+
+.progress-text.center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.progress-text.inside {
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.progress-text.outside {
+  right: -0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: inherit;
+}
+
+.progress-text.top {
+  top: -1.5rem;
+  right: 0;
+}
+
+.progress-text.bottom {
+  bottom: -1.5rem;
+  right: 0;
+}
+
+/* Progress Segments */
+.progress-segments {
+  display: flex;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.progress-segments .segment {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.progress-segments .segment:first-child {
+  border-radius: inherit 0 0 inherit;
+}
+
+.progress-segments .segment:last-child {
+  border-radius: 0 inherit inherit 0;
+}
+
+.progress-segments .segment:only-child {
+  border-radius: inherit;
+}
+
+/* Circular Progress */
+.progress-circular {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-circular svg {
+  transform: rotate(-90deg);
+}
+
+.progress-circular .progress-circle-bg {
+  fill: none;
+  stroke: #e0e0e0;
+}
+
+.progress-circular .progress-circle-fill {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s ease;
+}
+
+.progress-circular .progress-circle-fill.indeterminate {
+  animation: progress-circular-rotate 1.4s linear infinite;
+}
+
+.progress-circular .progress-circular-text {
+  position: absolute;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+/* Keyframes/Animations */
+@keyframes progress-stripes {
+  0% { background-position: 0 0; }
+  100% { background-position: 1rem 0; }
+}
+
+@keyframes progress-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes progress-bounce {
+  0% { transform: scaleX(1); }
+  15% { transform: scaleX(1.05); }
+  30% { transform: scaleX(0.95); }
+  50% { transform: scaleX(1.02); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes progress-pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+@keyframes progress-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes progress-circular-rotate {
+  0% { transform: rotate(-90deg); }
+  100% { transform: rotate(270deg); }
+}

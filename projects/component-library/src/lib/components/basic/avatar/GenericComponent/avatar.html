@@ -1,0 +1,154 @@
+<span
+  *ngIf="!avatar.href; else avatarLink"
+  class="lib-avatar
+    {{ sizeClass || '' }}
+    {{ shapeClass || '' }}
+    {{ statusClass || '' }}
+    {{ avatar.outlined ? 'outlined' : '' }}
+    {{ avatar.shadow ? 'shadow' : '' }}
+    {{ avatar.gradient ? 'gradient' : '' }}
+    {{ avatar.group ? 'group' : '' }}
+    {{ avatar.groupOverlap ? 'overlap' : '' }}
+    {{ avatar.customClass || '' }}"
+  [id]="avatar.id"
+  [attr.role]="avatar.role || 'img'"
+  [attr.aria-label]="avatar.ariaLabel || avatar.label || altText"
+  [attr.aria-describedby]="avatar.ariaDescribedBy"
+  [attr.aria-controls]="avatar.ariaControls"
+  [attr.aria-pressed]="avatar.ariaPressed"
+  [attr.tabindex]="avatar.tabIndex"
+  [ngStyle]="customStyles"
+  [libAddDataAttrs]="dataAttrs"
+  (click)="onClick($event)"
+  (focus)="onFocus($event)"
+  (blur)="onBlur($event)"
+  (mouseenter)="onMouseEnter($event)"
+  (mouseleave)="onMouseLeave($event)"
+>
+
+  <!-- Image -->
+  <img
+    *ngIf="hasImage"
+    class="avatar-image"
+    [src]="avatar.imageUrl"
+    [attr.alt]="altText"
+    (error)="avatar.imageUrl='';"
+    draggable="false"
+  />
+
+  <!-- Initials -->
+  <span *ngIf="showInitials" class="avatar-initials">{{ avatar.initials }}</span>
+
+  <!-- Fallback Icon -->
+  <ng-container *ngIf="showFallbackIcon">
+    <mat-icon
+      *ngIf="fallbackIsMatIcon"
+      class="avatar-fallback-icon"
+      [ngClass]="iconPosition"
+      aria-hidden="true">{{ avatar.fallbackIcon?.replace('mat-','') }}</mat-icon>
+
+    <span *ngIf="!fallbackIsMatIcon && !fallbackIsInlineSvg"
+          class="avatar-fallback-icon {{iconPosition}}"
+          [class]="avatar.fallbackIcon"
+          aria-hidden="true"></span>
+
+    <span *ngIf="fallbackIsInlineSvg"
+          class="avatar-fallback-icon svg-inline {{iconPosition}}"
+          [innerHTML]="avatar.fallbackIcon"
+          aria-hidden="true"></span>
+  </ng-container>
+
+  <!-- Status Dot -->
+  <span *ngIf="avatar.showStatus"
+        class="avatar-status"
+        [ngClass]="statusClass"
+        [ngStyle]="{'background': avatar.status === 'custom' ? avatar.statusColor : null, 'border-color': avatar.backgroundColor || 'var(--avatar-bg, #fff)'}"
+        aria-hidden="true"></span>
+
+  <!-- Badge -->
+  <span *ngIf="avatar.badgeContent !== undefined && avatar.badgeContent !== null && avatar.badgeContent !== ''"
+        class="avatar-badge"
+        [ngClass]="avatar.badgePosition || 'top-right'"
+        [ngStyle]="{'background': avatar.badgeColor}"
+        aria-hidden="true">{{ badgeDisplayContent }}</span>
+
+</span>
+
+<ng-template #avatarLink>
+  <a
+    [href]="avatar.href"
+    [target]="avatar.target"
+    [rel]="avatar.rel"
+    class="lib-avatar
+      {{ sizeClass || '' }}
+      {{ shapeClass || '' }}
+      {{ statusClass || '' }}
+      {{ avatar.outlined ? 'outlined' : '' }}
+      {{ avatar.shadow ? 'shadow' : '' }}
+      {{ avatar.gradient ? 'gradient' : '' }}
+      {{ avatar.group ? 'group' : '' }}
+      {{ avatar.groupOverlap ? 'overlap' : '' }}
+      {{ avatar.customClass || '' }}"
+    [id]="avatar.id"
+    [attr.role]="avatar.role || 'link'"
+    [attr.aria-label]="avatar.ariaLabel || avatar.label || altText"
+    [attr.aria-describedby]="avatar.ariaDescribedBy"
+    [attr.aria-controls]="avatar.ariaControls"
+    [attr.aria-pressed]="avatar.ariaPressed"
+    [attr.tabindex]="avatar.tabIndex"
+    [ngStyle]="customStyles"
+    [libAddDataAttrs]="dataAttrs"
+    (click)="onClick($event)"
+    (focus)="onFocus($event)"
+    (blur)="onBlur($event)"
+    (mouseenter)="onMouseEnter($event)"
+    (mouseleave)="onMouseLeave($event)"
+  >
+    <!-- Image -->
+    <img
+      *ngIf="hasImage"
+      class="avatar-image"
+      [src]="avatar.imageUrl"
+      [attr.alt]="altText"
+      (error)="avatar.imageUrl='';"
+      draggable="false"
+    />
+
+    <!-- Initials -->
+    <span *ngIf="showInitials" class="avatar-initials">{{ avatar.initials }}</span>
+
+    <!-- Fallback Icon -->
+    <ng-container *ngIf="showFallbackIcon">
+      <mat-icon
+        *ngIf="fallbackIsMatIcon"
+        class="avatar-fallback-icon"
+        [ngClass]="iconPosition"
+        aria-hidden="true">{{ avatar.fallbackIcon?.replace('mat-','') }}</mat-icon>
+
+      <span *ngIf="!fallbackIsMatIcon && !fallbackIsInlineSvg"
+            class="avatar-fallback-icon {{iconPosition}}"
+            [class]="avatar.fallbackIcon"
+            aria-hidden="true"></span>
+
+      <span *ngIf="fallbackIsInlineSvg"
+            class="avatar-fallback-icon svg-inline {{iconPosition}}"
+            [innerHTML]="avatar.fallbackIcon"
+            aria-hidden="true"></span>
+    </ng-container>
+
+    <!-- Status Dot -->
+    <span *ngIf="avatar.showStatus"
+          class="avatar-status"
+          [ngClass]="statusClass"
+          [ngStyle]="{'background': avatar.status === 'custom' ? avatar.statusColor : null, 'border-color': avatar.backgroundColor || 'var(--avatar-bg, #fff)'}"
+          aria-hidden="true"></span>
+
+    <!-- Badge -->
+    <span *ngIf="avatar.badgeContent !== undefined && avatar.badgeContent !== null && avatar.badgeContent !== ''"
+          class="avatar-badge"
+          [ngClass]="avatar.badgePosition || 'top-right'"
+          [ngStyle]="{'background': avatar.badgeColor}"
+          aria-hidden="true">{{ badgeDisplayContent }}</span>
+
+  </a>
+</ng-template>

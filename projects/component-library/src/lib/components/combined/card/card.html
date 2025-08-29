@@ -1,0 +1,196 @@
+<!-- Loading State -->
+<div *ngIf="config.loading || isLoading" class="card-loading">
+  <div class="loading-spinner"></div>
+  <div class="loading-skeleton">
+    <div class="skeleton-line skeleton-title"></div>
+    <div class="skeleton-line skeleton-text"></div>
+    <div class="skeleton-line skeleton-text short"></div>
+  </div>
+</div>
+
+<!-- Card Content -->
+<div
+  *ngIf="!(config.loading || isLoading)"
+  class="card-content"
+  [class.disabled]="config.disabled">
+
+  <!-- Render visible sections -->
+  <div
+    *ngFor="let section of visibleSections; trackBy: trackBySectionId"
+    class="card-section"
+    [class]="'section-' + section.id + (section.className ? ' ' + section.className : '')"
+    [ngStyle]="getSectionStyles(section)"
+    [attr.data-section-id]="section.id">
+
+    <!-- Render content items in section -->
+    <ng-container *ngFor="let content of section.content; trackBy: trackByContentId">
+
+      <!-- Text Content -->
+      <div
+        *ngIf="content.type === 'text' && content.visible !== false && content.textConfig"
+        class="content-item content-text"
+        [class]="content.className"
+        [attr.data-content-id]="content.id">
+
+        <ng-container [ngSwitch]="content.textConfig.tag || 'p'">
+          <h1
+            *ngSwitchCase="'h1'"
+            [class.truncate]="content.textConfig.truncate"
+            [style.webkitLineClamp]="content.textConfig.maxLines"
+            [innerHTML]="getContentValue(content) || content.textConfig.content">
+          </h1>
+          <h2
+            *ngSwitchCase="'h2'"
+            [class.truncate]="content.textConfig.truncate"
+            [style.webkitLineClamp]="content.textConfig.maxLines"
+            [innerHTML]="getContentValue(content) || content.textConfig.content">
+          </h2>
+          <h3
+            *ngSwitchCase="'h3'"
+            [class.truncate]="content.textConfig.truncate"
+            [style.webkitLineClamp]="content.textConfig.maxLines"
+            [innerHTML]="getContentValue(content) || content.textConfig.content">
+          </h3>
+          <h4
+            *ngSwitchCase="'h4'"
+            [class.truncate]="content.textConfig.truncate"
+            [style.webkitLineClamp]="content.textConfig.maxLines"
+            [innerHTML]="getContentValue(content) || content.textConfig.content">
+          </h4>
+          <h5
+            *ngSwitchCase="'h5'"
+            [class.truncate]="content.textConfig.truncate"
+            [style.webkitLineClamp]="content.textConfig.maxLines"
+            [innerHTML]="getContentValue(content) || content.textConfig.content">
+          </h5>
+          <h6
+            *ngSwitchCase="'h6'"
+            [class.truncate]="content.textConfig.truncate"
+            [style.webkitLineClamp]="content.textConfig.maxLines"
+            [innerHTML]="getContentValue(content) || content.textConfig.content">
+          </h6>
+          <span
+            *ngSwitchCase="'span'"
+            [class.truncate]="content.textConfig.truncate"
+            [style.webkitLineClamp]="content.textConfig.maxLines"
+            [innerHTML]="getContentValue(content) || content.textConfig.content">
+          </span>
+          <p
+            *ngSwitchDefault
+            [class.truncate]="content.textConfig.truncate"
+            [style.webkitLineClamp]="content.textConfig.maxLines"
+            [innerHTML]="getContentValue(content) || content.textConfig.content">
+          </p>
+        </ng-container>
+      </div>
+
+      <!-- Image Content -->
+      <div
+        *ngIf="content.type === 'image' && content.visible !== false && content.imageConfig"
+        class="content-item content-image"
+        [class]="content.className"
+        [attr.data-content-id]="content.id">
+
+        <img
+          [src]="getContentValue(content)?.src || content.imageConfig.src"
+          [alt]="getContentValue(content)?.alt || content.imageConfig.alt"
+          [style.width]="content.imageConfig.width ? (typeof content.imageConfig.width === 'number' ? content.imageConfig.width + 'px' : content.imageConfig.width) : null"
+          [style.height]="content.imageConfig.height ? (typeof content.imageConfig.height === 'number' ? content.imageConfig.height + 'px' : content.imageConfig.height) : null"
+          [style.objectFit]="content.imageConfig.objectFit"
+          [loading]="content.imageConfig.lazy ? 'lazy' : 'eager'"
+          (error)="content.imageConfig.fallback ? $event.target.src = content.imageConfig.fallback : null">
+      </div>
+
+      <!-- Icon Content -->
+      <div
+        *ngIf="content.type === 'icon' && content.visible !== false && content.iconConfig"
+        class="content-item content-icon"
+        [class]="content.className"
+        [class.clickable]="content.iconConfig.onClick"
+        [attr.data-content-id]="content.id"
+        (click)="content.iconConfig.onClick ? onContentClick(content.id, $event) : null">
+
+        <i
+          [class]="content.iconConfig.name"
+          [style.fontSize]="content.iconConfig.size ? (typeof content.iconConfig.size === 'number' ? content.iconConfig.size + 'px' : content.iconConfig.size) : null"
+          [style.color]="content.iconConfig.color">
+        </i>
+      </div>
+
+      <!-- Button Content -->
+      <div
+        *ngIf="content.type === 'button' && content.visible !== false && content.buttonConfig"
+        class="content-item content-button"
+        [class]="content.className"
+        [attr.data-content-id]="content.id">
+
+        <button
+          type="button"
+          [class]="'btn btn-' + (content.buttonConfig.type || 'primary') + ' btn-' + (content.buttonConfig.variant || 'filled') + ' btn-' + (content.buttonConfig.size || 'medium')"
+          [disabled]="content.buttonConfig.disabled || config.disabled"
+          (click)="onContentClick(content.id, $event)">
+
+          <i
+            *ngIf="content.buttonConfig.icon && content.buttonConfig.iconPosition === 'left'"
+            [class]="content.buttonConfig.icon + ' btn-icon-left'">
+          </i>
+
+          <span class="btn-text">{{ content.buttonConfig.text }}</span>
+
+          <i
+            *ngIf="content.buttonConfig.icon && content.buttonConfig.iconPosition === 'right'"
+            [class]="content.buttonConfig.icon + ' btn-icon-right'">
+          </i>
+        </button>
+      </div>
+
+      <!-- Badge Content -->
+      <div
+        *ngIf="content.type === 'badge' && content.visible !== false && content.badgeConfig"
+        class="content-item content-badge"
+        [class]="content.className"
+        [attr.data-content-id]="content.id">
+
+        <span
+          [class]="'badge badge-' + (content.badgeConfig.type || 'primary') + ' badge-' + (content.badgeConfig.variant || 'filled') + ' badge-' + (content.badgeConfig.size || 'medium')">
+          {{ content.badgeConfig.text }}
+        </span>
+      </div>
+
+      <!-- Divider Content -->
+      <div
+        *ngIf="content.type === 'divider' && content.visible !== false"
+        class="content-item content-divider"
+        [class]="content.className"
+        [attr.data-content-id]="content.id">
+
+        <hr class="divider">
+      </div>
+
+      <!-- Slot Content (Angular Content Projection) -->
+      <div
+        *ngIf="content.type === 'slot' && content.visible !== false && content.slotName"
+        class="content-item content-slot"
+        [class]="content.className"
+        [attr.data-content-id]="content.id"
+        [attr.data-slot-name]="content.slotName">
+
+        <ng-content [select]="'[slot=' + content.slotName + ']'"></ng-content>
+      </div>
+
+    </ng-container>
+  </div>
+</div>
+
+<!-- Selection Indicator -->
+<div
+  *ngIf="config.interaction?.selectable && isSelected"
+  class="selection-indicator">
+  <i class="selection-icon">✓</i>
+</div>
+
+<!-- Hover Overlay -->
+<div
+  *ngIf="config.hover?.enabled"
+  class="hover-overlay">
+</div>

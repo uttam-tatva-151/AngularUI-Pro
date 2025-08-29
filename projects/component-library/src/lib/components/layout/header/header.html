@@ -1,0 +1,59 @@
+<header
+  class="generic-header"
+  [class]="config.className"
+  [style.background]="config.background"
+  [style.color]="config.color"
+  [style.height]="styles.height"
+  [attr.aria-label]="config.ariaLabel || config.title"
+  [ngStyle]="styles"
+>
+  <div class="header-left">
+    @for (action of config.leftActions ?? [];  track $index) {
+      <button
+        class="header-action"
+        [class.primary]="action.type === 'primary'"
+        [class.secondary]="action.type === 'secondary'"
+        [class.danger]="action.type === 'danger'"
+        [class.ghost]="action.type === 'ghost'"
+        [disabled]="action.disabled"
+        [attr.aria-label]="action.ariaLabel || action.text"
+        [title]="action.tooltip || action.text"
+        type="button"
+        (click)="onActionClick(action, $event)">
+        <i *ngIf="action.icon" [class]="action.icon"></i>
+        <span *ngIf="action.text" class="action-text">{{ action.text }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="header-main">
+    <img *ngIf="config.avatarUrl" class="header-avatar" [src]="config.avatarUrl" [alt]="config.title" />
+    <i *ngIf="config.icon" class="header-icon" [class]="config.icon"></i>
+    <div class="header-titles">
+      <div class="header-title">{{ config.title }}</div>
+      <div class="header-subtitle" *ngIf="config.subtitle">{{ config.subtitle }}</div>
+    </div>
+    <span *ngIf="config.status" class="header-status" [ngClass]="config.status.type || 'default'">
+      {{ config.status.text }}
+    </span>
+  </div>
+
+  <div class="header-right">
+    @for (action of config.rightActions ?? [];  track $index) {
+      <button
+        class="header-action"
+        [class.primary]="action.type === 'primary'"
+        [class.secondary]="action.type === 'secondary'"
+        [class.danger]="action.type === 'danger'"
+        [class.ghost]="action.type === 'ghost'"
+        [disabled]="action.disabled"
+        [attr.aria-label]="action.ariaLabel || action.text"
+        [title]="action.tooltip || action.text"
+        type="button"
+        (click)="onActionClick(action, $event)">
+        <i *ngIf="action.icon" [class]="action.icon"></i>
+        <span *ngIf="action.text" class="action-text">{{ action.text }}</span>
+      </button>
+    }
+  </div>
+</header>

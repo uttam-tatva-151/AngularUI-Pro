@@ -1,0 +1,149 @@
+<span
+  *ngIf="!badge.href; else badgeLink"
+  class="lib-badge
+    {{badge.variant}}
+    {{badge.shape}}
+    {{badge.size}}
+    {{badge.rounded ? 'rounded' : ''}}
+    {{badge.outlined ? 'outlined' : ''}}
+    {{badge.gradient ? 'gradient' : ''}}
+    {{badge.shadow ? 'shadow' : ''}}
+    {{badge.animation ? 'anim-' + badge.animation : ''}}
+    {{badge.block ? 'block' : ''}}
+    {{badge.customClass || ''}}"
+  [id]="badge.id"
+  [attr.name]="badge.name"
+  [attr.value]="badge.value"
+  [attr.role]="badge.role || 'status'"
+  [attr.aria-label]="badge.ariaLabel || badge.label"
+  [attr.aria-controls]="badge.ariaControls"
+  [attr.aria-describedby]="badge.ariaDescribedBy"
+  [attr.aria-pressed]="badge.ariaPressed"
+  [attr.tabindex]="badge.tabIndex"
+  [ngStyle]="customStyles"
+  [attr.data-tooltip]="badge.tooltip"
+  [attr.data-tooltip-pos]="badge.tooltipPosition"
+  [attr.data-variant]="badge.variant"
+  [attr.data-size]="badge.size"
+  [attr.data-shape]="badge.shape"
+  [attr.data-rounded]="badge.rounded"
+  [attr.data-outlined]="badge.outlined"
+  [attr.data-animation]="badge.animation"
+  [attr.data-block]="badge.block"
+  [attr.data-dismissible]="badge.dismissible"
+  [attr.data-icon]="iconName"
+  [attr.data-icon-pos]="iconPosition"
+  [attr.data-max]="badge.max"
+  [attr.data-show-zero]="badge.showZero"
+  [attr.data-elevation]="badge.elevation"
+  [libAddDataAttrs]="dataAttrs"
+  (click)="onClick($event)"
+  (focus)="onFocus($event)"
+  (blur)="onBlur($event)"
+  (mouseenter)="onMouseEnter($event)"
+  (mouseleave)="onMouseLeave($event)"
+>
+  <!-- Icon Left -->
+  @if(iconName && (iconPosition === 'left' || iconPosition === 'start')){
+  <ng-container>
+    <span class="badge-icon left" [attr.aria-label]="iconAriaLabel">
+      <mat-icon *ngIf="iconName.startsWith('mat-')">{{ iconName.replace('mat-', '') }}</mat-icon>
+      <i *ngIf="!iconName.startsWith('mat-')" [class]="iconName"></i>
+    </span>
+  </ng-container>
+}
+<!-- Label -->
+<span class="badge-label" *ngIf="displayLabel !== ''">{{ displayLabel }}</span>
+<ng-content *ngIf="displayLabel === ''"></ng-content>
+
+  <!-- Dismiss/close -->
+  <button
+    *ngIf="badge.dismissible"
+    type="button"
+    class="badge-dismiss"
+    aria-label="Dismiss badge"
+    (click)="onDismiss($event)">
+    &times;
+  </button>
+</span>
+
+<ng-template #badgeLink>
+  <a
+    [href]="badge.href"
+    [target]="badge.target"
+    [rel]="badge.rel"
+    class="lib-badge
+      {{badge.variant}}
+      {{badge.shape}}
+      {{badge.size}}
+      {{badge.rounded ? 'rounded' : ''}}
+      {{badge.outlined ? 'outlined' : ''}}
+      {{badge.gradient ? 'gradient' : ''}}
+      {{badge.shadow ? 'shadow' : ''}}
+      {{badge.animation ? 'anim-' + badge.animation : ''}}
+      {{badge.block ? 'block' : ''}}
+      {{badge.customClass || ''}}"
+    [id]="badge.id"
+    [attr.name]="badge.name"
+    [attr.value]="badge.value"
+    [attr.role]="badge.role || 'status'"
+    [attr.aria-label]="badge.ariaLabel || badge.label"
+    [attr.aria-controls]="badge.ariaControls"
+    [attr.aria-describedby]="badge.ariaDescribedBy"
+    [attr.aria-pressed]="badge.ariaPressed"
+    [attr.tabindex]="badge.tabIndex"
+    [ngStyle]="customStyles"
+    [attr.data-tooltip]="badge.tooltip"
+    [attr.data-tooltip-pos]="badge.tooltipPosition"
+    [attr.data-variant]="badge.variant"
+    [attr.data-size]="badge.size"
+    [attr.data-shape]="badge.shape"
+    [attr.data-rounded]="badge.rounded"
+    [attr.data-outlined]="badge.outlined"
+    [attr.data-animation]="badge.animation"
+    [attr.data-block]="badge.block"
+    [attr.data-dismissible]="badge.dismissible"
+    [attr.data-icon]="iconName"
+    [attr.data-icon-pos]="iconPosition"
+    [attr.data-max]="badge.max"
+    [attr.data-show-zero]="badge.showZero"
+    [attr.data-elevation]="badge.elevation"
+    [libAddDataAttrs]="dataAttrs"
+    (click)="onClick($event)"
+    (focus)="onFocus($event)"
+    (blur)="onBlur($event)"
+    (mouseenter)="onMouseEnter($event)"
+    (mouseleave)="onMouseLeave($event)"
+  >
+    <!-- Icon Left -->
+    <ng-container *ngIf="iconName && (iconPosition === 'left' || iconPosition === 'start')">
+      <span class="badge-icon left" [attr.aria-label]="iconAriaLabel">
+        <mat-icon *ngIf="iconName.startsWith('mat-')">{{ iconName.replace('mat-', '') }}</mat-icon>
+        <i *ngIf="!iconName.startsWith('mat-')" [class]="iconName"></i>
+      </span>
+    </ng-container>
+
+    <!-- Label -->
+    <span class="badge-label" *ngIf="displayLabel !== ''">{{ displayLabel }}</span>
+    <ng-content *ngIf="displayLabel === ''"></ng-content>
+
+    <!-- Icon Right -->
+    <ng-container *ngIf="iconName && (iconPosition === 'right' || iconPosition === 'end')">
+      <span class="badge-icon right" [attr.aria-label]="iconAriaLabel">
+        <mat-icon *ngIf="iconName.startsWith('mat-')">{{ iconName.replace('mat-', '') }}</mat-icon>
+        <i *ngIf="!iconName.startsWith('mat-')" [class]="iconName"></i>
+      </span>
+    </ng-container>
+
+    <!-- Dismiss/close -->
+    <button
+      *ngIf="badge.dismissible"
+      type="button"
+      class="badge-dismiss"
+      aria-label="Dismiss badge"
+      (click)="onDismiss($event)">
+      &times;
+    </button>
+  </a>
+</ng-template>
+

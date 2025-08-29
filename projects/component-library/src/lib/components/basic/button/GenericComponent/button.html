@@ -1,0 +1,101 @@
+<!-- Button Element -->
+<button *ngIf="!button.href; else linkButton" class="lib-button
+    {{button.color || ''}}
+    {{button.size || 'medium'}}
+    {{button.rounded ? 'rounded' : ''}}
+    {{button.outlined ? 'outlined' : ''}}
+    {{button.gradient ? 'gradient' : ''}}
+    {{button.block ? 'block' : ''}}
+    {{button.shadow ? 'shadow' : ''}}
+    {{button.elevation ? 'elevation-' + button.elevation : ''}}
+    {{button.loading ? 'loading' : ''}}
+    {{button.disabled ? 'disabled' : ''}}
+    {{button.ripple ? 'ripple' : ''}}
+    {{button.animation ? 'anim-' + button.animation : ''}}
+    {{button.iconPosition ? 'icon-' + button.iconPosition : ''}}
+    {{button.tooltip ? 'button-tooltip' : ''}}
+    {{button.tooltipPosition ? 'tooltip-' + button.tooltipPosition : ''}}
+    {{button.customClass || ''}}" [id]="button.id" [name]="button.name" [value]="button.value"
+  [type]="button.type || 'button'" [disabled]="button.disabled || button.loading" [autofocus]="button.autofocus"
+  [tabindex]="button.tabIndex" [attr.role]="button.role || 'button'"
+  [attr.aria-label]="button.ariaLabel || button.label" [attr.aria-pressed]="button.ariaPressed"
+  [attr.aria-expanded]="button.ariaExpanded" [attr.aria-controls]="button.ariaControls"
+  [attr.aria-describedby]="button.ariaDescribedBy" [attr.data-tooltip]="button.tooltip" [ngStyle]="customStyles"
+  [libAddDataAttrs]="dataAttrs" (click)="onClick($event)" (focus)="onFocus($event)" (blur)="onBlur($event)"
+  (mouseenter)="onMouseEnter($event)" (mouseleave)="onMouseLeave($event)" (mousedown)="onRippleEffect($event)">
+
+  <div class="button-content">
+    <!-- Icon Left -->
+    <ng-container *ngIf="button.icon && (button.iconPosition === 'left' || button.iconPosition === 'top')">
+      <span class="button-icon {{ button.iconPosition }}">
+        <mat-icon *ngIf="button.icon.startsWith('mat-')">{{ button.icon.replace('mat-', '') }}</mat-icon>
+        <i *ngIf="!button.icon.startsWith('mat-')" [class]="button.icon"></i>
+      </span>
+    </ng-container>
+
+    <!-- Button Label -->
+    <span class="button-label" *ngIf="button.label !== ''">{{ button.label }}</span>
+    <ng-content *ngIf="button.label === ''"></ng-content>
+    <!-- Icon Right -->
+    <ng-container *ngIf="button.icon && (button.iconPosition === 'right' || button.iconPosition === 'bottom')">
+      <span class="button-icon {{ button.iconPosition }}">
+        <mat-icon *ngIf="button.icon.startsWith('mat-')">{{ button.icon.replace('mat-', '') }}</mat-icon>
+        <i *ngIf="!button.icon.startsWith('mat-')" [class]="button.icon"></i>
+      </span>
+    </ng-container>
+  </div>
+
+  <!-- Loading Spinner -->
+  <span *ngIf="button.loading" class="loading-spinner"></span>
+</button>
+
+<!-- Link Button Template -->
+<ng-template #linkButton>
+  <a class="lib-button
+      {{button.color || ''}}
+      {{button.size || 'medium'}}
+      {{button.rounded ? 'rounded' : ''}}
+      {{button.outlined ? 'outlined' : ''}}
+      {{button.gradient ? 'gradient' : ''}}
+      {{button.block ? 'block' : ''}}
+      {{button.shadow ? 'shadow' : ''}}
+      {{button.elevation ? 'elevation-' + button.elevation : ''}}
+      {{button.loading ? 'loading' : ''}}
+      {{button.disabled ? 'disabled' : ''}}
+      {{button.ripple ? 'ripple' : ''}}
+      {{button.animation ? 'anim-' + button.animation : ''}}
+      {{button.iconPosition ? 'icon-' + button.iconPosition : ''}}
+      {{button.tooltip ? 'button-tooltip' : ''}}
+      {{button.tooltipPosition ? 'tooltip-' + button.tooltipPosition : ''}}
+      {{button.customClass || ''}}" [id]="button.id" [href]="button.href" [target]="button.target" [rel]="button.rel"
+    [tabindex]="button.tabIndex" [attr.role]="button.role || 'button'"
+    [attr.aria-label]="button.ariaLabel || button.label" [attr.aria-pressed]="button.ariaPressed"
+    [attr.aria-expanded]="button.ariaExpanded" [attr.aria-controls]="button.ariaControls"
+    [attr.aria-describedby]="button.ariaDescribedBy" [attr.data-tooltip]="button.tooltip" [ngStyle]="customStyles"
+    [libAddDataAttrs]="dataAttrs" (click)="onClick($event)" (focus)="onFocus($event)" (blur)="onBlur($event)"
+    (mouseenter)="onMouseEnter($event)" (mouseleave)="onMouseLeave($event)" (mousedown)="onRippleEffect($event)">
+    <div class="button-content">
+    <!-- Icon Left -->
+    <ng-container *ngIf="button.icon && (button.iconPosition === 'left' || button.iconPosition === 'top')">
+      <span class="button-icon {{ button.iconPosition }}">
+        <mat-icon *ngIf="button.icon.startsWith('mat-')">{{ button.icon.replace('mat-', '') }}</mat-icon>
+        <i *ngIf="!button.icon.startsWith('mat-')" [class]="button.icon"></i>
+      </span>
+    </ng-container>
+
+    <!-- Button Label -->
+    <span class="button-label" *ngIf="button.label !== ''">{{ button.label }}</span>
+    <ng-content *ngIf="button.label === ''"></ng-content>
+    <!-- Icon Right -->
+    <ng-container *ngIf="button.icon && (button.iconPosition === 'right' || button.iconPosition === 'bottom')">
+      <span class="button-icon {{ button.iconPosition }}">
+        <mat-icon *ngIf="button.icon.startsWith('mat-')">{{ button.icon.replace('mat-', '') }}</mat-icon>
+        <i *ngIf="!button.icon.startsWith('mat-')" [class]="button.icon"></i>
+      </span>
+    </ng-container>
+  </div>
+
+    <!-- Loading Spinner -->
+    <span *ngIf="button.loading" class="loading-spinner"></span>
+  </a>
+</ng-template>

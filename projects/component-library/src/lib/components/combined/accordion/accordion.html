@@ -1,0 +1,47 @@
+<div
+  class="generic-accordion"
+  [class]="config.className"
+  [attr.aria-label]="config.ariaLabel"
+  [ngStyle]="config.style"
+>
+  @for (item of config.items ?? []; track item.id ?? item.title) {
+    <div
+      class="accordion-item"
+      [class.expanded]="isExpanded(item)"
+      [class.disabled]="item.disabled"
+      [class.has-children]="item.children?.length"
+      [class]="item.className"
+    >
+      <button
+        class="accordion-header"
+        type="button"
+        [disabled]="item.disabled"
+        (click)="onToggle(item)"
+        [attr.aria-expanded]="isExpanded(item)"
+        [attr.aria-controls]="'panel-' + (item.id ?? item.title)"
+      >
+        <span *ngIf="item.icon" class="accordion-icon">
+          <i [class]="item.icon"></i>
+        </span>
+        <span class="accordion-title">{{ item.title }}</span>
+        <span *ngIf="item.subtitle" class="accordion-subtitle">{{ item.subtitle }}</span>
+        <span class="accordion-arrow" [class.rotated]="isExpanded(item)">
+          <svg width="20" height="20" viewBox="0 0 20 20"><polyline points="6 8 10 12 14 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </span>
+      </button>
+      <div
+        class="accordion-panel"
+        [id]="'panel-' + (item.id ?? item.title)"
+        *ngIf="isExpanded(item)"
+        [@panelAnimation]="config.animate ? (isExpanded(item) ? 'open' : 'closed') : null"
+        [attr.aria-hidden]="!isExpanded(item)"
+      >
+        <div class="accordion-content" [innerHTML]="item.content"></div>
+        <aui-accordion
+          *ngIf="config.nested && item.children && item.children.length"
+          [config]="getChildConfig(item)"
+        ></aui-accordion>
+      </div>
+    </div>
+  }
+</div>

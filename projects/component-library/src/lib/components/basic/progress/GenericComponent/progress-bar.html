@@ -1,0 +1,132 @@
+<div
+  class="lib-progress-bar
+    {{progressBar.variant}}
+    {{progressBar.size}}
+    {{progressBar.shape}}
+    {{progressBar.orientation || 'horizontal'}}
+    {{progressBar.block ? 'block' : ''}}
+    {{progressBar.disabled ? 'disabled' : ''}}
+    {{progressBar.striped ? 'striped' : ''}}
+    {{progressBar.animated ? 'animated' : ''}}
+    {{progressBar.shadow ? 'shadow' : ''}}
+    {{progressBar.glow ? 'glow' : ''}}
+    {{progressBar.gradient ? 'gradient' : ''}}
+    {{progressBar.animation ? 'anim-' + progressBar.animation : ''}}
+    {{progressBar.customClass || ''}}"
+  [id]="progressBar.id"
+  [attr.name]="progressBar.name"
+  [attr.role]="progressBar.role || 'progressbar'"
+  [attr.aria-label]="progressBar.ariaLabel"
+  [attr.aria-valuenow]="currentValue"
+  [attr.aria-valuemin]="minValue"
+  [attr.aria-valuemax]="maxValue"
+  [attr.aria-valuetext]="progressBar.ariaValueText || displayValue"
+  [attr.tabindex]="progressBar.tabIndex"
+  [ngStyle]="customStyles"
+  [attr.data-tooltip]="progressBar.tooltip"
+  [attr.data-tooltip-pos]="progressBar.tooltipPosition"
+  [attr.data-variant]="progressBar.variant"
+  [attr.data-size]="progressBar.size"
+  [attr.data-orientation]="progressBar.orientation"
+  [attr.data-type]="progressBar.type"
+  [attr.data-indeterminate]="progressBar.indeterminate"
+  [libAddDataAttrs]="dataAttrs"
+  (click)="onClick($event)"
+  (focus)="onFocus($event)"
+  (blur)="onBlur($event)"
+  (mouseenter)="onMouseEnter($event)"
+  (mouseleave)="onMouseLeave($event)"
+>
+  <!-- Label -->
+  <div
+    *ngIf="progressBar.showLabel && progressBar.label"
+    class="progress-label {{labelPosition}}"
+  >
+    {{ progressBar.label }}
+  </div>
+
+  <!-- Linear Progress Bar -->
+  <div
+    *ngIf="progressBar.type !== 'circular'"
+    class="progress-track"
+    [ngStyle]="trackStyles"
+  >
+    <!-- Single Progress Fill -->
+    <div
+      *ngIf="!progressBar.segments"
+      class="progress-fill {{progressBar.indeterminate ? 'indeterminate' : ''}}"
+      [ngStyle]="fillStyles"
+    >
+      <!-- Progress Text Inside -->
+      <span
+        *ngIf="progressBar.showValue && (textPosition === 'center' || textPosition === 'inside')"
+        class="progress-text {{textPosition}}"
+      >
+        {{ displayValue }}
+      </span>
+    </div>
+
+    <!-- Segmented Progress -->
+    <div *ngIf="progressBar.segments" class="progress-segments">
+      <div
+        *ngFor="let segment of progressBar.segments; trackBy: trackBySegment"
+        class="segment"
+        [ngStyle]="{
+          width: getSegmentWidth(segment) + '%',
+          backgroundColor: segment.color || getSegmentColor(segment)
+        }"
+        [attr.title]="segment.label"
+      ></div>
+    </div>
+
+    <!-- Progress Text Outside -->
+    <span
+      *ngIf="progressBar.showValue && (textPosition === 'outside' || textPosition === 'top' || textPosition === 'bottom')"
+      class="progress-text {{textPosition}}"
+    >
+      {{ displayValue }}
+    </span>
+  </div>
+
+  <!-- Circular Progress Bar -->
+  <div
+    *ngIf="progressBar.type === 'circular'"
+    class="progress-circular"
+    [ngStyle]="circularStyles"
+  >
+    <svg
+      [attr.width]="circularSize"
+      [attr.height]="circularSize"
+      [attr.viewBox]="'0 0 ' + circularSize + ' ' + circularSize"
+    >
+      <!-- Background Circle -->
+      <circle
+        class="progress-circle-bg"
+        [attr.cx]="circularSize / 2"
+        [attr.cy]="circularSize / 2"
+        [attr.r]="circularRadius"
+        [attr.stroke-width]="strokeWidth"
+      ></circle>
+
+      <!-- Progress Circle -->
+      <circle
+        class="progress-circle-fill {{progressBar.indeterminate ? 'indeterminate' : ''}}"
+        [attr.cx]="circularSize / 2"
+        [attr.cy]="circularSize / 2"
+        [attr.r]="circularRadius"
+        [attr.stroke-width]="strokeWidth"
+        [attr.stroke-dasharray]="circumference"
+        [attr.stroke-dashoffset]="progressBar.indeterminate ? circumference * 0.8 : strokeDashoffset"
+        [ngStyle]="circularFillStyles"
+      ></circle>
+    </svg>
+
+    <!-- Circular Progress Text -->
+    <div
+      *ngIf="progressBar.showValue"
+      class="progress-circular-text"
+    >
+      {{ displayValue }}
+    </div>
+  </div>
+</div>

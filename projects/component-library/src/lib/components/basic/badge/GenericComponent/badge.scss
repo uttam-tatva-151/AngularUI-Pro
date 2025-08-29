@@ -1,0 +1,88 @@
+.lib-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2em 0.7em;
+  font-size: 0.9em;
+  font-weight: 500;
+  border-radius: 1em;
+  transition: box-shadow 0.2s, background 0.2s, color 0.2s;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  line-height: 1;
+  position: relative;
+  user-select: none;
+  text-decoration: none;
+
+  &.block {
+    display: flex;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  &.rounded { border-radius: 999px !important; }
+  &.pill { border-radius: 1em !important; }
+  &.square { border-radius: 0.25em !important; }
+  &.round, &.circle { border-radius: 50% !important; padding: 0.5em !important; }
+  &.outlined { border: 1.5px solid currentColor; background: transparent; }
+  &.shadow { box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+  &.gradient { background: linear-gradient(90deg, #6e8efb 0%, #a777e3 100%); color: #fff; }
+  &.primary { background: #1976d2; color: #fff; }
+  &.secondary { background: #455a64; color: #fff; }
+  &.success { background: #43a047; color: #fff; }
+  &.danger { background: #e53935; color: #fff; }
+  &.warning { background: #fbc02d; color: #222; }
+  &.info { background: #0288d1; color: #fff; }
+  &.neutral { background: #bdbdbd; color: #222; }
+
+  &.xs { font-size: 0.65em; padding: 0.1em 0.4em; }
+  &.sm { font-size: 0.8em; padding: 0.15em 0.5em; }
+  &.md { font-size: 0.95em; }
+  &.lg { font-size: 1.15em; padding: 0.25em 0.8em; }
+  &.xl { font-size: 1.35em; padding: 0.35em 1em; }
+
+  &.anim-bounce { animation: badge-bounce 0.8s; }
+  &.anim-pulse { animation: badge-pulse 1.2s infinite; }
+  &.anim-fade { animation: badge-fade 0.9s; }
+
+  .badge-icon {
+    display: flex;
+    align-items: center;
+    font-size: 1em;
+    margin: 0 0.25em;
+    &.left { margin-right: 0.4em; }
+    &.right { margin-left: 0.4em; }
+  }
+  .badge-label {
+    display: inline;
+    white-space: nowrap;
+  }
+  .badge-dismiss {
+    margin-left: 0.4em;
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1.1em;
+    cursor: pointer;
+    padding: 0 0.2em;
+    line-height: 1;
+  }
+}
+
+@keyframes badge-bounce {
+  0% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(0.95); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+@keyframes badge-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(33,150,243,0.5); }
+  70% { box-shadow: 0 0 0 6px rgba(33,150,243,0); }
+  100% { box-shadow: 0 0 0 0 rgba(33,150,243,0); }
+}
+@keyframes badge-fade {
+  0% { opacity: 0.4; }
+  60% { opacity: 1; }
+  100% { opacity: 0.4; }
+}

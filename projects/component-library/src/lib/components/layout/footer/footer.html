@@ -1,0 +1,52 @@
+<footer
+  class="generic-footer"
+  [class]="config.className"
+  [style.background]="config.background"
+  [style.color]="config.color"
+  [style.height]="styles.height"
+  [attr.aria-label]="config.ariaLabel || 'Footer'"
+  [ngStyle]="styles"
+>
+  <div class="footer-left">
+    @for (action of config.leftActions ?? []; track $index) {
+      <button
+        class="footer-action"
+        [class.primary]="action.type === 'primary'"
+        [class.secondary]="action.type === 'secondary'"
+        [class.danger]="action.type === 'danger'"
+        [class.ghost]="action.type === 'ghost'"
+        [disabled]="action.disabled"
+        [attr.aria-label]="action.ariaLabel || action.text"
+        [title]="action.tooltip || action.text"
+        type="button"
+        (click)="onActionClick(action, $event)">
+        <i *ngIf="action.icon" [class]="action.icon"></i>
+        <span *ngIf="action.text" class="action-text">{{ action.text }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="footer-main">
+    <i *ngIf="config.icon" class="footer-icon" [class]="config.icon"></i>
+    <span *ngIf="config.text" class="footer-text">{{ config.text }}</span>
+  </div>
+
+  <div class="footer-right">
+    @for (action of config.rightActions ?? []; track $index) {
+      <button
+        class="footer-action"
+        [class.primary]="action.type === 'primary'"
+        [class.secondary]="action.type === 'secondary'"
+        [class.danger]="action.type === 'danger'"
+        [class.ghost]="action.type === 'ghost'"
+        [disabled]="action.disabled"
+        [attr.aria-label]="action.ariaLabel || action.text"
+        [title]="action.tooltip || action.text"
+        type="button"
+        (click)="onActionClick(action, $event)">
+        <i *ngIf="action.icon" [class]="action.icon"></i>
+        <span *ngIf="action.text" class="action-text">{{ action.text }}</span>
+      </button>
+    }
+  </div>
+</footer>

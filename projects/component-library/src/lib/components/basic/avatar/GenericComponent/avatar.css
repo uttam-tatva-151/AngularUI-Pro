@@ -1,0 +1,197 @@
+.lib-avatar {
+  --avatar-size-xs: 24px;
+  --avatar-size-sm: 32px;
+  --avatar-size-md: 40px;
+  --avatar-size-lg: 56px;
+  --avatar-size-xl: 72px;
+  --avatar-size-xxl: 96px;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 0.85rem;
+  user-select: none;
+  text-decoration: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0;
+  overflow: hidden;
+  background: var(--avatar-bg, #b0bec5);
+  color: var(--avatar-color, #fff);
+  line-height: 1;
+  box-sizing: border-box;
+  aspect-ratio: 1 / 1;
+  transition: box-shadow 0.2s, transform 0.2s, background 0.2s;
+}
+
+.lib-avatar.shadow {
+  /* boxShadow created inline for elevation; this class ensures pointer clarity */
+}
+
+.lib-avatar.outlined {
+  border-width: 1.5px;
+  border-color: currentColor;
+  background-clip: padding-box;
+}
+
+.lib-avatar.gradient {
+  background: linear-gradient(135deg, #6e8efb 0%, #a777e3 100%);
+  color: #fff;
+}
+
+.lib-avatar.circle,
+.lib-avatar.rounded,
+.lib-avatar.round {
+  border-radius: 50%;
+}
+
+.lib-avatar.square {
+  border-radius: 0.25em;
+}
+
+.lib-avatar.rounded:not(.circle) {
+  border-radius: 0.75em;
+}
+
+.lib-avatar.hex {
+  /* playful hexagon */
+  clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
+  border-radius: 0; /* ensure clip-path override */
+}
+
+/* Size classes */
+.lib-avatar.xs { width: var(--avatar-size-xs); height: var(--avatar-size-xs); font-size: 0.6rem; }
+.lib-avatar.sm { width: var(--avatar-size-sm); height: var(--avatar-size-sm); font-size: 0.7rem; }
+.lib-avatar.md { width: var(--avatar-size-md); height: var(--avatar-size-md); font-size: 0.8rem; }
+.lib-avatar.lg { width: var(--avatar-size-lg); height: var(--avatar-size-lg); font-size: 1rem; }
+.lib-avatar.xl { width: var(--avatar-size-xl); height: var(--avatar-size-xl); font-size: 1.25rem; }
+.lib-avatar.xxl { width: var(--avatar-size-xxl); height: var(--avatar-size-xxl); font-size: 1.6rem; }
+
+.lib-avatar img.avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.lib-avatar .avatar-initials {
+  display: inline-block;
+  font-size: 0.9em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.lib-avatar .avatar-fallback-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1em;
+  line-height: 1;
+  width: 60%;
+  height: 60%;
+  opacity: 0.9;
+  color: inherit;
+}
+
+.lib-avatar .avatar-fallback-icon.top { align-self: flex-start; }
+.lib-avatar .avatar-fallback-icon.bottom { align-self: flex-end; }
+.lib-avatar .avatar-fallback-icon.center { align-self: center; }
+
+.lib-avatar .avatar-fallback-icon.svg-inline svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: currentColor;
+}
+
+/* Status dot */
+.lib-avatar .avatar-status {
+  position: absolute;
+  bottom: 4%;
+  right: 4%;
+  width: 25%;
+  height: 25%;
+  max-width: 14px;
+  max-height: 14px;
+  min-width: 8px;
+  min-height: 8px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-sizing: content-box;
+  background: #9e9e9e;
+}
+
+.lib-avatar.status-online .avatar-status { background: #43a047; }
+.lib-avatar.status-offline .avatar-status { background: #9e9e9e; }
+.lib-avatar.status-busy .avatar-status { background: #e53935; }
+.lib-avatar.status-away .avatar-status { background: #fbc02d; }
+
+/* Badge overlay */
+.lib-avatar .avatar-badge {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.55em;
+  line-height: 1;
+  padding: 0.25em 0.35em;
+  background: #1976d2;
+  color: #fff;
+  border-radius: 999px;
+  min-width: 1.1em;
+  min-height: 1.1em;
+  font-weight: 600;
+  box-shadow: 0 0 0 2px #fff;
+  pointer-events: none;
+}
+
+.lib-avatar .avatar-badge.top-right { top: -5%; right: -5%; }
+.lib-avatar .avatar-badge.top-left { top: -5%; left: -5%; }
+.lib-avatar .avatar-badge.bottom-right { bottom: -5%; right: -5%; }
+.lib-avatar .avatar-badge.bottom-left { bottom: -5%; left: -5%; }
+
+/* Grouping / overlap */
+.lib-avatar.group {
+  /* marker class */
+}
+.lib-avatar.overlap {
+  margin-left: -0.6em;
+  border: 2px solid #fff;
+}
+.lib-avatar.overlap:first-child {
+  margin-left: 0;
+}
+
+/* Hover / focus states */
+.lib-avatar:focus-visible,
+.lib-avatar:focus {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+.lib-avatar:hover {
+  filter: brightness(1.05);
+}
+
+/* Elevation (alternative if needed) - already inline, but fallback */
+.lib-avatar.shadow:not([style*="box-shadow"]) {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Accessibility hiding of decorative elements done via aria-hidden attributes where needed */
+
+/* Custom transitions for interactive (if link) */
+.lib-avatar[href], a.lib-avatar {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Utility if custom border widths applied */
+.lib-avatar[style*="border-width"] {
+  box-sizing: border-box;
+}

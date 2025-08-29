@@ -1,0 +1,571 @@
+// =============================================================================
+// VARIABLES AND MIXINS
+// =============================================================================
+
+$transition-duration: 0.3s;
+$transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+
+@mixin transition($properties...) {
+  transition: #{$properties}, $transition-duration $transition-easing;
+}
+
+@mixin hover-lift($scale: 1.02) {
+  transform: translateY(-2px) scale($scale);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+@mixin text-truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: $lines;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+// =============================================================================
+// MAIN CARD COMPONENT
+// =============================================================================
+
+.generic-card {
+  position: relative;
+  display: block;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+  @include transition(transform, box-shadow, border-color);
+
+  // Card states
+  &.clickable {
+    cursor: pointer;
+
+    &:hover {
+      border-color: #d0d0d0;
+    }
+
+    &:focus {
+      outline: 2px solid #007bff;
+      outline-offset: 2px;
+    }
+  }
+
+  &.hoverable:hover {
+    @include hover-lift();
+  }
+
+  &.selected {
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+  }
+
+  &.loading {
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  &.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+    filter: grayscale(50%);
+  }
+
+  // Animation classes
+  &.animation-fadeIn {
+    animation: fadeIn $transition-duration $transition-easing;
+  }
+
+  &.animation-slideIn {
+    animation: slideIn $transition-duration $transition-easing;
+  }
+
+  &.animation-bounce {
+    animation: bounce 0.6s $transition-easing;
+  }
+
+  &.animation-zoom {
+    animation: zoom $transition-duration $transition-easing;
+  }
+}
+
+// =============================================================================
+// LOADING STATES
+// =============================================================================
+
+.card-loading {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  .loading-spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    flex-shrink: 0;
+  }
+
+  .loading-skeleton {
+    flex: 1;
+
+    .skeleton-line {
+      height: 12px;
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      animation: skeleton-loading 1.5s infinite;
+
+      &.skeleton-title {
+        height: 16px;
+        width: 70%;
+      }
+
+      &.skeleton-text {
+        width: 100%;
+
+        &.short {
+          width: 60%;
+        }
+      }
+    }
+  }
+}
+
+// =============================================================================
+// CARD CONTENT AND SECTIONS
+// =============================================================================
+
+.card-content {
+  width: 100%;
+  height: 100%;
+}
+
+.card-section {
+  position: relative;
+
+  // Default section spacing
+  &:not(:last-child) {
+    margin-bottom: 16px;
+  }
+
+  // Section layouts
+  &.layout-horizontal {
+    display: flex;
+    flex-direction: row;
+  }
+
+  &.layout-vertical {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &.layout-grid {
+    display: grid;
+    gap: 16px;
+  }
+}
+
+// =============================================================================
+// CONTENT ITEMS
+// =============================================================================
+
+.content-item {
+  position: relative;
+  @include transition(opacity, transform);
+
+  &.clickable {
+    cursor: pointer;
+
+    &:hover {
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+  }
+}
+
+// Text Content
+.content-text {
+  h1, h2, h3, h4, h5, h6, p, span {
+    margin: 0;
+    color: inherit;
+
+    &.truncate {
+      @include text-truncate(1);
+    }
+
+    &[style*="webkit-line-clamp"] {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  h1 { font-size: 2rem; font-weight: 700; line-height: 1.2; }
+  h2 { font-size: 1.75rem; font-weight: 600; line-height: 1.3; }
+  h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.3; }
+  h4 { font-size: 1.25rem; font-weight: 500; line-height: 1.4; }
+  h5 { font-size: 1.125rem; font-weight: 500; line-height: 1.4; }
+  h6 { font-size: 1rem; font-weight: 500; line-height: 1.4; }
+  p { font-size: 1rem; line-height: 1.5; }
+  span { font-size: 0.875rem; line-height: 1.4; }
+}
+
+// Image Content
+.content-image {
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    @include transition(opacity, transform);
+
+    &[loading="lazy"] {
+      opacity: 0;
+      animation: fadeIn 0.3s ease-in-out forwards;
+    }
+  }
+}
+
+// Icon Content
+.content-icon {
+  i {
+    display: inline-block;
+    font-size: 1.5rem;
+    @include transition(color, transform);
+  }
+
+  &.clickable i:hover {
+    transform: scale(1.1);
+  }
+}
+
+// Button Content
+.content-button {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    @include transition(all);
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    // Button sizes
+    &.btn-small {
+      padding: 6px 12px;
+      font-size: 0.875rem;
+    }
+
+    &.btn-medium {
+      padding: 8px 16px;
+      font-size: 1rem;
+    }
+
+    &.btn-large {
+      padding: 12px 24px;
+      font-size: 1.125rem;
+    }
+
+    // Button variants - Filled
+    &.btn-filled {
+      color: white;
+
+      &.btn-primary { background: #007bff; &:hover { background: #0056b3; } }
+      &.btn-secondary { background: #6c757d; &:hover { background: #545b62; } }
+      &.btn-success { background: #28a745; &:hover { background: #1e7e34; } }
+      &.btn-danger { background: #dc3545; &:hover { background: #c82333; } }
+      &.btn-warning { background: #ffc107; color: #212529; &:hover { background: #e0a800; } }
+      &.btn-info { background: #17a2b8; &:hover { background: #138496; } }
+    }
+
+    // Button variants - Outlined
+    &.btn-outlined {
+      background: transparent;
+      border: 2px solid;
+
+      &.btn-primary { color: #007bff; border-color: #007bff; &:hover { background: #007bff; color: white; } }
+      &.btn-secondary { color: #6c757d; border-color: #6c757d; &:hover { background: #6c757d; color: white; } }
+      &.btn-success { color: #28a745; border-color: #28a745; &:hover { background: #28a745; color: white; } }
+      &.btn-danger { color: #dc3545; border-color: #dc3545; &:hover { background: #dc3545; color: white; } }
+      &.btn-warning { color: #ffc107; border-color: #ffc107; &:hover { background: #ffc107; color: #212529; } }
+      &.btn-info { color: #17a2b8; border-color: #17a2b8; &:hover { background: #17a2b8; color: white; } }
+    }
+
+    // Button variants - Text
+    &.btn-text {
+      background: transparent;
+      padding: 8px;
+
+      &.btn-primary { color: #007bff; &:hover { background: rgba(0, 123, 255, 0.1); } }
+      &.btn-secondary { color: #6c757d; &:hover { background: rgba(108, 117, 125, 0.1); } }
+      &.btn-success { color: #28a745; &:hover { background: rgba(40, 167, 69, 0.1); } }
+      &.btn-danger { color: #dc3545; &:hover { background: rgba(220, 53, 69, 0.1); } }
+      &.btn-warning { color: #ffc107; &:hover { background: rgba(255, 193, 7, 0.1); } }
+      &.btn-info { color: #17a2b8; &:hover { background: rgba(23, 162, 184, 0.1); } }
+    }
+
+    .btn-icon-left {
+      margin-right: -4px;
+    }
+
+    .btn-icon-right {
+      margin-left: -4px;
+    }
+  }
+}
+
+// Badge Content
+.content-badge {
+  .badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+
+    // Badge sizes
+    &.badge-small {
+      padding: 2px 6px;
+      font-size: 0.625rem;
+    }
+
+    &.badge-medium {
+      padding: 4px 8px;
+      font-size: 0.75rem;
+    }
+
+    &.badge-large {
+      padding: 6px 12px;
+      font-size: 0.875rem;
+    }
+
+    // Badge variants - Filled
+    &.badge-filled {
+      color: white;
+
+      &.badge-primary { background: #007bff; }
+      &.badge-secondary { background: #6c757d; }
+      &.badge-success { background: #28a745; }
+      &.badge-danger { background: #dc3545; }
+      &.badge-warning { background: #ffc107; color: #212529; }
+      &.badge-info { background: #17a2b8; }
+    }
+
+    // Badge variants - Outlined
+    &.badge-outlined {
+      background: transparent;
+      border: 1px solid;
+
+      &.badge-primary { color: #007bff; border-color: #007bff; }
+      &.badge-secondary { color: #6c757d; border-color: #6c757d; }
+      &.badge-success { color: #28a745; border-color: #28a745; }
+      &.badge-danger { color: #dc3545; border-color: #dc3545; }
+      &.badge-warning { color: #ffc107; border-color: #ffc107; }
+      &.badge-info { color: #17a2b8; border-color: #17a2b8; }
+    }
+  }
+}
+
+// Divider Content
+.content-divider {
+  .divider {
+    border: none;
+    height: 1px;
+    background: #e0e0e0;
+    margin: 16px 0;
+  }
+}
+
+// Slot Content
+.content-slot {
+  // Inherit styles from projected content
+}
+
+// =============================================================================
+// SPECIAL ELEMENTS
+// =============================================================================
+
+.selection-indicator {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  background: #007bff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  animation: scaleIn 0.2s ease-out;
+
+  .selection-icon {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+  }
+}
+
+.hover-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.02);
+  opacity: 0;
+  @include transition(opacity);
+  pointer-events: none;
+
+  .generic-card:hover & {
+    opacity: 1;
+  }
+}
+
+// =============================================================================
+// THEME VARIATIONS
+// =============================================================================
+
+.theme-default {
+  // Default theme styles already applied above
+}
+
+.theme-dark {
+  background: #212529;
+  border-color: #495057;
+  color: #ffffff;
+
+  .card-section {
+    color: #ffffff;
+  }
+
+  .content-text {
+    h1, h2, h3, h4, h5, h6, p, span {
+      color: #ffffff;
+    }
+  }
+
+  .content-divider .divider {
+    background: #495057;
+  }
+
+  &.clickable:hover {
+    border-color: #6c757d;
+  }
+
+  &.selected {
+    border-color: #0dcaf0;
+    box-shadow: 0 0 0 2px rgba(13, 202, 240, 0.25);
+  }
+}
+
+// =============================================================================
+// RESPONSIVE DESIGN
+// =============================================================================
+
+@media (max-width: 575px) {
+  .generic-card {
+    .card-section {
+      &.layout-horizontal {
+        flex-direction: column;
+      }
+
+      &.layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .content-button .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .generic-card {
+    margin: 8px;
+
+    .card-section {
+      margin-bottom: 12px;
+    }
+  }
+}
+
+// =============================================================================
+// ANIMATIONS
+// =============================================================================
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% { transform: translate3d(0, 0, 0); }
+  40%, 43% { transform: translate3d(0, -8px, 0); }
+  70% { transform: translate3d(0, -4px, 0); }
+  90% { transform: translate3d(0, -2px, 0); }
+}
+
+@keyframes zoom {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+// =============================================================================
+// UTILITIES
+// =============================================================================
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

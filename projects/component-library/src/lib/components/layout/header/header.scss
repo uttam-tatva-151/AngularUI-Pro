@@ -1,0 +1,106 @@
+.generic-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 0 1.25rem;
+  box-sizing: border-box;
+  font-family: inherit;
+  transition: background 0.2s, color 0.2s;
+
+  .header-left,
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .header-main {
+    display: flex;
+    align-items: center;
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    gap: 0.75rem;
+    position: relative;
+  }
+
+  .header-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+
+  .header-icon {
+    font-size: 1.6rem;
+    margin-right: 0.5rem;
+    color: inherit;
+  }
+
+  .header-titles {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    .header-title {
+      font-weight: 600;
+      font-size: 1.10rem;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .header-subtitle {
+      font-weight: 400;
+      font-size: 0.95rem;
+      color: #888;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+  }
+
+  .header-status {
+    margin-left: 0.75rem;
+    font-size: 0.85rem;
+    padding: 0.15em 0.65em;
+    border-radius: 1em;
+    font-weight: 500;
+    &.success { background: #e6f7ee; color: #1ca87a; }
+    &.info { background: #e6f4fa; color: #17a2b8; }
+    &.warning { background: #fff8e1; color: #ff9800; }
+    &.danger { background: #ffe8e6; color: #f44336; }
+    &.default { background: #f0f0f0; color: #555; }
+  }
+
+  .header-action {
+    background: none;
+    border: none;
+    color: inherit;
+    padding: 0.4em 0.7em;
+    font-size: 1.1rem;
+    border-radius: 0.35em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
+    transition: background 0.18s;
+    &:hover:not(:disabled) { background: #f5f5f5; }
+    &:active:not(:disabled) { background: #e0e0e0; }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+    &.primary { color: #1976d2; }
+    &.secondary { color: #757575; }
+    &.danger { color: #f44336; }
+    &.ghost { color: #555; background: transparent; }
+    .action-text { font-size: 1rem; }
+  }
+
+  @media (max-width: 600px) {
+    padding: 0 0.7rem;
+    .header-titles .header-title { font-size: 1rem; }
+    .header-avatar { width: 28px; height: 28px; }
+    .header-status { font-size: 0.76rem; }
+  }
+}
